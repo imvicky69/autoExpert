@@ -20,6 +20,7 @@
   --accent-hover: #C80812;
   --accent-foreground: #FFFFFF;
   --ring: #111111;
+  --whatsapp: #22C55E;
 
   /* Shape & layout tokens */
   --radius-card-token: 16px;
@@ -45,6 +46,7 @@
   --accent-hover: #F21C27;
   --accent-foreground: #FFFFFF;
   --ring: #F5F5F5;
+  --whatsapp: #22C55E;
 }
 
 @media (min-width: 640px) {
@@ -72,6 +74,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
   --color-ring: var(--ring);
+  --color-whatsapp: var(--whatsapp);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;

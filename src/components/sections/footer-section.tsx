@@ -2,19 +2,22 @@
 
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site";
 
 const FOOTER_LINKS = [
-  { label: "Home", href: "#" },
-  { label: "WhatsApp Booking", href: "#whatsapp-booking" },
-  { label: "Our Fleet", href: "#fleet" },
-  { label: "Key Features", href: "#features" },
+  { label: "Home", href: "/" },
+  { label: "Our Fleet", href: "/#fleet" },
+  { label: "Varanasi Places", href: "/#locations" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 /**
- * Minimal footer with brand wordmark, section links, and a direct WhatsApp quick-quote input.
+ * Minimal footer with brand wordmark, Pandeypur 24x7 hub details, page links,
+ * and a direct WhatsApp quick-quote input.
  */
 export function FooterSection() {
   const [note, setNote] = useState("");
@@ -28,13 +31,13 @@ export function FooterSection() {
   };
 
   return (
-    <footer className="border-t border-border bg-background py-12 sm:py-16">
+    <footer className="border-t border-border bg-background pt-12 pb-24 sm:pt-16 sm:pb-12">
       <Container>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
-          {/* Brand & Varanasi service areas */}
+          {/* Brand, Pandeypur 24x7 address & direct phone */}
           <div className="md:col-span-5">
-            <a
-              href="#"
+            <Link
+              href="/"
               aria-label={`${siteConfig.name} home`}
               className="inline-flex items-center"
             >
@@ -45,27 +48,40 @@ export function FooterSection() {
                 height={683}
                 className="h-9 w-auto object-contain dark:invert dark:hue-rotate-180"
               />
-            </a>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              {siteConfig.contact.serviceAreas}
-            </p>
-            <div className="mt-6 flex items-center gap-5 text-xs text-muted">
-              <span>&copy; {new Date().getFullYear()} {siteConfig.name}</span>
-              <span>Varanasi, UP</span>
+            </Link>
+
+            <div className="mt-4 space-y-2 text-sm text-muted">
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span>{siteConfig.contact.serviceAreas}</span>
+              </p>
+              <p>
+                <a
+                  href={siteConfig.contact.telHref}
+                  className="inline-flex items-center gap-2 font-semibold tabular-nums text-foreground transition-colors hover:text-accent"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <span>{siteConfig.contact.displayPhone} · {siteConfig.hours}</span>
+                </a>
+              </p>
             </div>
+
           </div>
 
-          {/* Minimal links */}
+          {/* Minimal navigation links */}
           <nav aria-label="Footer navigation" className="md:col-span-3">
-            <ul className="space-y-2.5 text-sm font-medium text-foreground">
+            <p className="font-heading text-xs font-bold uppercase tracking-wider text-foreground">
+              Explore
+            </p>
+            <ul className="mt-3 space-y-2.5 text-sm font-medium">
               {FOOTER_LINKS.map((item) => (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-muted transition-colors duration-150 hover:text-foreground"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -77,7 +93,11 @@ export function FooterSection() {
               Quick WhatsApp Inquiry
             </p>
             <p className="mt-1 text-xs text-muted">
-              Enter your car choice or travel dates to message us instantly.
+              Enter your car choice or travel dates to message us at{" "}
+              <span className="font-medium text-foreground">
+                {siteConfig.contact.displayPhone}
+              </span>
+              .
             </p>
             <form onSubmit={handleSubmit} className="mt-3.5 flex items-center gap-2">
               <label htmlFor="footer-whatsapp-note" className="sr-only">
@@ -100,6 +120,28 @@ export function FooterSection() {
               </button>
             </form>
           </div>
+        </div>
+
+        {/* Bottom legal & Xweet credit bar */}
+        <div className="mt-10 flex flex-col gap-2 border-t border-border/70 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span>
+              &copy; {new Date().getFullYear()} {siteConfig.name}
+            </span>
+            <span>Owner: {siteConfig.owner}</span>
+          </div>
+
+          <p>
+            Designed &amp; Developed by{" "}
+            <a
+              href="https://xweet.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+            >
+              Xweet
+            </a>
+          </p>
         </div>
       </Container>
     </footer>

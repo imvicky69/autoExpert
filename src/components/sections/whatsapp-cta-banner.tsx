@@ -1,10 +1,11 @@
-import { MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { MessageCircle, Phone } from "lucide-react";
 import { Container } from "@/components/layout";
 import { ScrollReveal } from "@/components/motion";
-import { buildWhatsAppUrl } from "@/lib/site";
+import { buildWhatsAppUrl, siteConfig } from "@/lib/site";
 
 /**
- * High-contrast dark CTA banner linking directly to WhatsApp booking.
+ * High-contrast dark CTA banner linking directly to WhatsApp booking and the Contact page.
  */
 export function WhatsAppCtaBanner() {
   return (
@@ -30,15 +31,22 @@ export function WhatsAppCtaBanner() {
             </svg>
 
             <div className="relative z-10 mx-auto max-w-xl">
-              <h2 className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.5rem]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                Pandeypur, Varanasi · Open 24×7
+              </p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.5rem]">
                 Drive Across <span className="text-accent">Varanasi</span> Today
               </h2>
               <p className="mt-4 text-sm leading-relaxed opacity-80 sm:text-base">
-                Message us on WhatsApp to check live availability for your dates
-                and pick up your car at Babatpur Airport or Varanasi Cantt.
+                Message us on WhatsApp or call{" "}
+                <span className="font-semibold tabular-nums">
+                  {siteConfig.contact.displayPhone}
+                </span>{" "}
+                to lock in your self-drive vehicle at our Pandeypur hub or
+                Babatpur Airport.
               </p>
 
-              <div className="mt-8 flex justify-center">
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
                 <a
                   href={buildWhatsAppUrl(
                     "Hi Auto Expert Self Drive, I'd like to book a self-drive car in Varanasi today."
@@ -50,6 +58,13 @@ export function WhatsAppCtaBanner() {
                   <MessageCircle className="h-4 w-4 text-accent dark:text-accent-foreground" aria-hidden="true" />
                   <span>Book on WhatsApp</span>
                 </a>
+                <Link
+                  href="/contact"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-button border border-background/25 px-6 text-sm font-semibold text-background transition-colors duration-150 hover:bg-background/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:border-border dark:text-foreground dark:hover:bg-surface-hover"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>Contact Form</span>
+                </Link>
               </div>
             </div>
           </div>

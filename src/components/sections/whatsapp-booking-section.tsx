@@ -126,20 +126,20 @@ export function WhatsAppBookingSection() {
               Book Directly on WhatsApp
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-muted">
-              No extra app to install or lengthy checkout forms. Message our
-              Varanasi desk directly on WhatsApp to confirm real-time car
-              availability, verify documents in minutes, and pick up your keys
-              at Babatpur Airport, Cantt, or Lanka.
+              No extra app to install or lengthy paperwork. Message our 24×7
+              Pandeypur desk on WhatsApp to confirm live availability, complete
+              minimal DL &amp; Aadhaar KYC in minutes, and pick up your car at
+              Pandeypur, Babatpur Airport, or Cantt.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                Zero hidden charges
+                Minimal documentation
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                Fast DL &amp; Aadhaar KYC
+                Transparent security deposit
               </span>
             </div>
 

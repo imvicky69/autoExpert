@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   motion,
   useReducedMotion,
@@ -17,16 +18,9 @@ import { siteConfig } from "@/lib/site";
 import { HeroBrandStrip } from "./hero-brand-strip";
 import { HeroMapBackdrop } from "./hero-map-backdrop";
 
-const HERO_LINKS = [
-  { label: "Booking", href: "#whatsapp-booking" },
-  { label: "Fleet", href: "#fleet" },
-  { label: "Features", href: "#features" },
-  { label: "Contact", href: "#contact" },
-] as const;
-
 /**
- * Minimal, automotive-inspired hero section for Varanasi with wordmark branding,
- * Framer Motion scroll parallax, and responsive layout.
+ * Minimal, automotive-inspired hero section for Varanasi with Framer Motion
+ * scroll parallax and responsive layout.
  */
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
@@ -48,8 +42,8 @@ export function HeroSection() {
   const mapScrollY = useTransform(smoothProgress, [0, 1], [0, 28]);
   const copyScrollY = useTransform(smoothProgress, [0, 1], [0, -18]);
 
-  const scrollToSection = (id: string) => {
-    const target = document.getElementById(id);
+  const scrollToFleet = () => {
+    const target = document.getElementById("fleet");
     if (target) {
       target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
@@ -61,51 +55,8 @@ export function HeroSection() {
       aria-label="Auto Expert Self Drive Varanasi Hero"
       className="relative overflow-x-clip bg-background"
     >
-      {/* Minimal single-row navbar with official logo wordmark */}
-      <header className="pt-5 pb-3 sm:pt-7 sm:pb-4">
-        <Container className="flex items-center justify-between gap-4 sm:gap-6">
-          <a
-            href="#"
-            aria-label={`${siteConfig.name} home`}
-            className="inline-flex shrink-0 items-center rounded-button focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          >
-            <Image
-              src="/logo.png"
-              alt={siteConfig.name}
-              width={2048}
-              height={683}
-              priority
-              className="h-9 w-auto object-contain sm:h-11 dark:invert dark:hue-rotate-180"
-            />
-          </a>
-
-          <nav
-            aria-label="Primary sections"
-            className="hidden items-center gap-8 md:flex"
-          >
-            {HERO_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-muted transition-colors duration-150 hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => scrollToSection("contact")}
-          >
-            Contact Us
-          </Button>
-        </Container>
-      </header>
-
       {/* Main split hero */}
-      <Container className="pt-5 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-12">
+      <Container className="pt-8 pb-8 sm:pt-12 sm:pb-10 lg:pt-14 lg:pb-12">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
           {/* Left column: Bold display headline, concise SEO copy, CTAs */}
           <motion.div
@@ -139,8 +90,8 @@ export function HeroSection() {
               className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-[1.05rem]"
             >
               Drive Varanasi on your own schedule with clean, well-maintained
-              self-drive cars—ready for Babatpur Airport pickups, city travel,
-              and outstation trips.
+              cars from our 24×7 Pandeypur hub—minimal documentation, fair
+              security deposits, and instant airport pickup.
             </motion.p>
 
             <motion.div
@@ -149,19 +100,14 @@ export function HeroSection() {
               transition={{ duration: 0.55, delay: 0.22, ease: AUTOMOTIVE_EASE }}
               className="mt-7 flex flex-wrap items-center gap-3.5"
             >
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={() => scrollToSection("whatsapp-booking")}
-                rightIcon={<ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+              <Link
+                href="/contact"
+                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-button bg-accent px-6 text-base font-medium tracking-tight text-accent-foreground transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                Book a Car
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={() => scrollToSection("fleet")}
-              >
+                <span>Book a Car</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Button variant="outline" size="lg" onClick={scrollToFleet}>
                 Explore Fleet
               </Button>
             </motion.div>
@@ -203,7 +149,7 @@ export function HeroSection() {
         </div>
 
         {/* Bottom monochrome Indian automotive brand selector */}
-        <div id="fleet" className="mt-8 sm:mt-10">
+        <div className="mt-8 sm:mt-10">
           <HeroBrandStrip />
         </div>
       </Container>

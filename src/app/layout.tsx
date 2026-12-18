@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import { SiteHeader } from "@/components/layout";
+import { FooterSection } from "@/components/sections/footer-section";
+import { FloatingWhatsApp } from "@/components/ui";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -54,8 +57,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        {children}
+      <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+        <SiteHeader />
+        <div className="flex-1">{children}</div>
+        <FooterSection />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

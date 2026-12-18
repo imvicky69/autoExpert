@@ -1,4 +1,5 @@
-import { FileCheck2, Headphones, MapPin, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, FileCheck2, Headphones, MapPin, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/layout";
 import { ScrollReveal } from "@/components/motion";
 
@@ -7,30 +8,31 @@ const KEY_FEATURES = [
     icon: ShieldCheck,
     title: "Sanitized & Serviced Fleet",
     description:
-      "Every vehicle undergoes a multi-point safety inspection and interior sanitization before handover.",
+      "Every vehicle undergoes multi-point mechanical checks and cabin sanitization before handover.",
   },
   {
     icon: Headphones,
-    title: "24/7 Varanasi Support",
+    title: "24×7 Pandeypur Hub",
     description:
-      "Direct WhatsApp and phone assistance around the clock for city drives and highway routes.",
-  },
-  {
-    icon: MapPin,
-    title: "Airport & City Pickups",
-    description:
-      "Convenient handovers at Babatpur VNS Airport, Varanasi Cantt Junction, Sigra, and Lanka.",
+      "Round-the-clock vehicle pickup, return, and roadside assistance across Varanasi at +91 93419 09911.",
   },
   {
     icon: FileCheck2,
-    title: "Transparent INR Pricing",
+    title: "Minimal Documentation",
     description:
-      "Clear daily tariffs starting at ₹2,000 with instant WhatsApp KYC and zero hidden surprises.",
+      "Simple 2-document KYC via WhatsApp—just your Driving Licence and Aadhaar or Passport.",
+  },
+  {
+    icon: MapPin,
+    title: "Fair Security Deposit",
+    description:
+      "Refundable security deposits disclosed upfront with zero hidden fees and prompt return settlement.",
   },
 ] as const;
 
 /**
- * Four-column feature strip highlighting Varanasi self-drive reliability and service.
+ * Four-column feature strip highlighting Pandeypur 24x7 availability,
+ * minimal documentation, and fair deposit policies.
  */
 export function KeyFeaturesSection() {
   return (
@@ -41,17 +43,30 @@ export function KeyFeaturesSection() {
     >
       <Container>
         <ScrollReveal>
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-              Taking Care of Every Drive
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              Key Features
-            </h2>
-            <p className="mt-3.5 text-base leading-relaxed text-muted">
-              Built around reliability, clean cars, and hassle-free pickups
-              across <span className="font-medium text-foreground">Varanasi</span>.
-            </p>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                Taking Care of Every Drive
+              </p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+                Key Features
+              </h2>
+              <p className="mt-3.5 text-base leading-relaxed text-muted">
+                Built around reliability, clean cars, and 24×7 pickups from{" "}
+                <span className="font-medium text-foreground">
+                  Pandeypur, Varanasi
+                </span>
+                .
+              </p>
+            </div>
+
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-accent"
+            >
+              <span>About our policies &amp; founder</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </ScrollReveal>
 

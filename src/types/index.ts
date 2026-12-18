@@ -18,3 +18,17 @@ export interface FleetVehicle {
   image: string;
   featured?: boolean;
 }
+
+export interface VaranasiLocation {
+  id: string;
+  name: string;
+  subtitle: string;
+  area: string;
+  driveFromPandeypur: string;
+  shortDescription: string;
+  detailedDescription: string;
+  highlights: readonly string[];
+  parkingTip: string;
+  recommendedCar: string;
+  image: string;
+}
