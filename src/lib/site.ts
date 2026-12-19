@@ -1,5 +1,5 @@
 const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://autoexpert.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://autoexpert.xweet.in";
 
 export const siteConfig = {
   url: rawSiteUrl.replace(/\/+$/, ""),
