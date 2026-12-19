@@ -89,9 +89,12 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.14, ease: AUTOMOTIVE_EASE }}
               className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-[1.05rem]"
             >
-              Drive Varanasi on your own schedule with clean, well-maintained
-              cars from our 24×7 Pandeypur hub—minimal documentation, fair
-              security deposits, and instant airport pickup.
+              Drive Varanasi on your own schedule with{" "}
+              <span className="font-medium text-foreground">
+                {siteConfig.name}
+              </span>
+              —clean, well-maintained cars from our 24×7 Pandeypur hub with
+              minimal documentation and instant airport pickup.
             </motion.p>
 
             <motion.div

@@ -1,4 +1,8 @@
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://autoexpert.vercel.app";
+
 export const siteConfig = {
+  url: rawSiteUrl.replace(/\/+$/, ""),
   name: "Auto Expert Self Drive",
   shortName: "Auto Expert",
   owner: "Rahul Singh",
@@ -7,13 +11,17 @@ export const siteConfig = {
   region: "Pandeypur, Varanasi · Open 24×7",
   hours: "Open 24 Hours · 7 Days a Week",
   description:
-    "Book well-maintained self-drive cars in Varanasi from our 24/7 Pandeypur hub with minimal documentation, transparent security deposits, and Babatpur Airport pickup.",
+    "Auto Expert Self Drive offers well-maintained self-drive car rentals in Varanasi from our 24×7 Pandeypur hub. Minimal documentation, fair security deposits, and Babatpur Airport pickup starting at ₹2,000/day.",
   keywords: [
-    "self-drive car rental Varanasi",
-    "car rentals in Pandeypur Varanasi",
     "Auto Expert Self Drive",
+    "Auto Expert Self Drive Varanasi",
+    "Auto Expert Varanasi",
+    "self-drive car rental in Varanasi",
+    "self drive cars Varanasi",
+    "car rental Pandeypur Varanasi",
+    "Babatpur airport self drive car rental",
+    "Varanasi Cantt car rental",
     "Rahul Singh Auto Expert Varanasi",
-    "Babatpur airport self drive car",
     "24x7 car rental Varanasi",
   ],
   locale: "en_IN",

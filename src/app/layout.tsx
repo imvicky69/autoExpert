@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/layout";
 import { FooterSection } from "@/components/sections/footer-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import { FloatingWhatsApp } from "@/components/ui";
+import { buildAutoRentalJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -20,33 +22,61 @@ const inter = Inter({
   display: "swap",
 });
 
+const defaultTitle = `${siteConfig.name} — Car Rentals in ${siteConfig.location}`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
   title: {
-    default: `${siteConfig.name} — Premium Self-Drive Car Rentals in ${siteConfig.location}`,
+    default: defaultTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
+  authors: [{ name: siteConfig.owner }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     shortcut: "/favicon.png",
     apple: "/favicon.png",
   },
   openGraph: {
-    title: `${siteConfig.name} — Premium Self-Drive Car Rentals in ${siteConfig.location}`,
+    title: defaultTitle,
     description: siteConfig.description,
+    url: siteConfig.url,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — Premium Self-Drive Car Rentals in Varanasi`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Premium Self-Drive Car Rentals in ${siteConfig.location}`,
+    title: defaultTitle,
     description: siteConfig.description,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  other: {
+    "geo.region": "IN-UP",
+    "geo.placename": "Varanasi",
   },
 };
 
@@ -56,8 +86,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
+    <html lang="en-IN" className={`${manrope.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+        <JsonLd data={buildAutoRentalJsonLd()} />
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <FooterSection />
